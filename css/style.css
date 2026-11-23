@@ -1,0 +1,37 @@
+/* Page Background & Default Text */
+body {
+  background-color: var(--bs-black);
+  color: var(--bs-pewter-200);
+}
+
+/* Clickable cursors for player */
+.track-row,
+#waveform {
+  cursor: pointer;
+}
+
+/* Player Card & Tracklist Rows */
+.card,
+.list-group-item {
+  background-color: var(--bs-pewter-950);
+  border-color: var(--bs-pewter-900);
+  color: var(--bs-pewter-050);
+}
+
+/* Currently Playing Track & Play Button */
+.list-group-item.active,
+#play-pause-btn {
+  background-color: var(--bs-pewter-700);
+  border-color: var(--bs-pewter-600);
+  color: #ffffff;
+}
+
+#play-pause-btn:hover {
+  background-color: var(--bs-pewter-600);
+  border-color: var(--bs-pewter-600);
+}
+
+/* Genre Label */
+#player-genre {
+  color: var(--bs-pewter-300) !important;
+}
