@@ -6,147 +6,19 @@
     <title>rayzilli</title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <style>
-      .track-row { cursor: pointer; }
-      #waveform { cursor: pointer; }
-    </style>
   </head>
   <body>
+    <main class="container py-5" style="max-width: 800px;">
+      <header class="mb-4">
+        <h1 class="fs-3 fw-bold mb-1">rayzilli</h1>
+        <p class="fs-6 text-body-secondary mb-0">
+          Music for Film and Television
+        </p>
+      </header>
 
-
-
-      <div class="container py-5" style="max-width: 800px;">
-  <header class="mb-4">
-    <h1 class="fs-3 fw-bold mb-1">rayzilli</h1>
-    <p class="fs-6 text-body-secondary mb-0">Original Score &amp; Sound Design for Film, TV &amp; Games</p>
-  </header>
-
-
-      <!-- 1. Player Card Above Tracklist -->
-      <div class="card bg-body-tertiary border shadow-sm mb-3 sticky-top" style="top: 1rem; z-index: 1020;">
-        <div class="card-body">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <div>
-              <small class="text-primary fw-semibold text-uppercase" id="player-genre">Action &bull; Hybrid</small>
-              <h5 class="mb-0 fw-bold" id="player-title">01. Demo Cue One</h5>
-            </div>
-            <span class="badge text-bg-secondary" id="player-duration">1:45</span>
-          </div>
-
-          <!-- Play Button + Waveform Container -->
-          <div class="d-flex align-items-center gap-3">
-            <button type="button" class="btn btn-primary px-4" id="play-pause-btn">Play</button>
-            <div id="waveform" class="flex-grow-1"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Clickable Tracklist -->
-      <div class="list-group" id="tracklist">
-
-        <button type="button" class="list-group-item list-group-item-action track-row active d-flex justify-content-between align-items-center py-3"
-                data-src="audio/track1.mp3"
-                data-title="01. Demo Cue One"
-                data-genre="Action &bull; Hybrid"
-                data-duration="1:45">
-          <div>
-            <span class="fw-bold me-2">01. Demo Cue One</span>
-            <small class="opacity-75 d-block d-sm-inline">Action &bull; Hybrid Orchestral</small>
-          </div>
-          <span class="badge text-bg-dark font-monospace">1:45</span>
-        </button>
-
-        <button type="button" class="list-group-item list-group-item-action track-row d-flex justify-content-between align-items-center py-3"
-                data-src="audio/track2.mp3"
-                data-title="02. Demo Cue Two"
-                data-genre="Drama &bull; Solo Piano"
-                data-duration="2:10">
-          <div>
-            <span class="fw-bold me-2">02. Demo Cue Two</span>
-            <small class="text-body-secondary d-block d-sm-inline">Drama &bull; Solo Piano &amp; Strings</small>
-          </div>
-          <span class="badge text-bg-dark font-monospace">2:10</span>
-        </button>
-
-        <button type="button" class="list-group-item list-group-item-action track-row d-flex justify-content-between align-items-center py-3"
-                data-src="audio/track3.mp3"
-                data-title="03. Demo Cue Three"
-                data-genre="Thriller &bull; Synth Pulse"
-                data-duration="1:58">
-          <div>
-            <span class="fw-bold me-2">03. Demo Cue Three</span>
-            <small class="text-body-secondary d-block d-sm-inline">Thriller &bull; Analog Synth &amp; Pulse</small>
-          </div>
-          <span class="badge text-bg-dark font-monospace">1:58</span>
-        </button>
-
-      </div>
-      <!--add and image below the music player-->
-
-<!--<img src="images/600x600.png" py-5 class="img-fluid" alt="placeholder">-->
-    </div>
+<iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2341926489&color=%23545454&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/rayzilli" title="ray zilli" target="_blank" style="color: #cccccc; text-decoration: none;">ray zilli</a> · <a href="https://soundcloud.com/rayzilli/sets/selected-tracks" title="Selected Tracks" target="_blank" style="color: #cccccc; text-decoration: none;">Selected Tracks</a></div>
+    </main>
 
     <script src="js/bootstrap.bundle.min.js"></script>
-    <script type="module">
-      import WaveSurfer from './js/wavesurfer.esm.js';
-
-      const playPauseBtn = document.getElementById('play-pause-btn');
-      const titleEl = document.getElementById('player-title');
-      const genreEl = document.getElementById('player-genre');
-      const durationEl = document.getElementById('player-duration');
-      const tracks = Array.from(document.querySelectorAll('.track-row'));
-
-      let currentIndex = 0;
-
-          // Read your Bootstrap 6 purple shades directly from CSS
-      const styles = getComputedStyle(document.documentElement);
-      const unplayedWave = styles.getPropertyValue('--bs-pewter-800').trim();
-      const playedWave = styles.getPropertyValue('--bs-pewter-300').trim();
-
-      const wavesurfer = WaveSurfer.create({
-        container: '#waveform',
-        waveColor: unplayedWave,      // Unplayed bars (muted dark purple)
-        progressColor: playedWave,    // Played bars (bright purple matching your button)
-        cursorColor: '#ffffff',       // Playhead line
-        height: 50,
-        barWidth: 2,
-        barGap: 2,
-        barRadius: 2,
-        url: 'audio/track1.mp3'
-      });
-
-
-      playPauseBtn.addEventListener('click', () => {
-        wavesurfer.playPause();
-      });
-
-      wavesurfer.on('play', () => playPauseBtn.textContent = 'Pause');
-      wavesurfer.on('pause', () => playPauseBtn.textContent = 'Play');
-
-      function playTrack(index) {
-        currentIndex = index;
-        const track = tracks[index];
-
-        tracks.forEach(t => t.classList.remove('active'));
-        track.classList.add('active');
-
-        titleEl.textContent = track.dataset.title;
-        genreEl.innerHTML = track.dataset.genre;
-        durationEl.textContent = track.dataset.duration;
-
-        wavesurfer.load(track.dataset.src);
-        wavesurfer.once('ready', () => wavesurfer.play());
-      }
-
-      tracks.forEach((track, idx) => {
-        track.addEventListener('click', () => playTrack(idx));
-      });
-
-      wavesurfer.on('finish', () => {
-        const nextIndex = (currentIndex + 1) % tracks.length;
-        playTrack(nextIndex);
-      });
-    </script>
   </body>
 </html>
-

@@ -1,11 +1,11 @@
 /* Page Background & Default Text */
 body {
-  background-color: var(--bs-black);
-  color: var(--bs-pewter-200);
+  background-color: var(--bs-pewter-050);
+  color: var(--bs-pewter-800);
 }
 
 /* Clickable cursors for player */
-.track-row,
+.track-row8
 #waveform {
   cursor: pointer;
 }
